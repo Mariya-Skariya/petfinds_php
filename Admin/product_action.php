@@ -1,0 +1,39 @@
+<?php
+    include_once("../dboperation.php");
+    $obj=new dboperation();
+    if(isset($_POST['submit']))
+
+
+    {
+    $productname=$_POST['productname'];
+    $subcatid=$_POST['subcat'];
+    $price=$_POST['price'];
+    $description=$_POST['description'];
+    $count=$_POST['count'];
+    $photo=$_FILES['photo']['name'];
+    move_uploaded_file($_FILES["photo"]["tmp_name"], "../uploads/" . $photo);
+
+    $sqlquery="SELECT * FROM tbl_product where productname='$productname' and subcatid='$subcatid'";
+    $result=$obj->executequery($sqlquery);
+    $rows=mysqli_num_rows($result);
+    if($rows==1)
+    {
+          echo "<script>alert('Already Exist!!');window.location='product.php'</script>";
+    
+    }
+    else
+    {
+       $sqlquery1="INSERT INTO tbl_product (productname,subcatid,photo,description,count,price) VALUES('$productname','$subcatid','$photo','$description','$count','$price')";
+        $result1=$obj->executequery($sqlquery1);
+        if($result1==1)
+        {
+          echo "<script>alert('Registration Succesfully!!');window.location='product.php'</script>";
+    
+        }
+        else
+        {
+        echo "<script>alert('Registration Failed!!');window.location='product.php'</script>";
+}
+}
+}
+?>
